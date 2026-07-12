@@ -6,6 +6,7 @@ import LoginPage from '@/pages/auth/LoginPage'
 import SignupPage from '@/pages/auth/SignupPage'
 import DashboardPage from '@/pages/DashboardPage'
 import OrgSetupPage from '@/pages/OrgSetupPage'
+import MaintenancePage from '@/pages/MaintenancePage'
 
 // Lazy placeholder for unbuilt pages
 function ComingSoon({ page }: { page: string }) {
@@ -74,7 +75,7 @@ export default function App() {
 
           <Route path="/maintenance/*" element={
             <ProtectedRoute>
-              <AppLayout><ComingSoon page="Maintenance" /></AppLayout>
+              <AppLayout><MaintenancePage /></AppLayout>
             </ProtectedRoute>
           } />
 
