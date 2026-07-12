@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/contexts/AuthContext'
+import { logActivity } from '@/lib/activityLog'
 import {
   Wrench, Plus, CheckCircle2, XCircle, AlertTriangle,
   Clock, ChevronRight, Loader2, ShieldAlert, X
@@ -121,15 +122,18 @@ export default function MaintenancePage() {
         .eq('id', req.asset_id),
     ])
     if (mxRes.error) setActionError(mxRes.error.message)
+    else await logActivity({ actorEmployeeId: employee.id, action: 'maintenance_approved', entityType: 'maintenance_requests', entityId: req.id, details: { asset_id: req.asset_id } })
     fetchData()
   }
 
   async function handleReject(req: MaintenanceRequest) {
     setActionError(null)
+    if (!employee) return
     const { error } = await (supabase.from('maintenance_requests') as any)
       .update({ status: 'rejected' })
       .eq('id', req.id)
     if (error) setActionError(error.message)
+    else await logActivity({ actorEmployeeId: employee.id, action: 'maintenance_rejected', entityType: 'maintenance_requests', entityId: req.id })
     fetchData()
   }
 
@@ -145,6 +149,7 @@ export default function MaintenancePage() {
         .eq('id', req.asset_id),
     ])
     if (mxRes.error) setActionError(mxRes.error.message)
+    else await logActivity({ actorEmployeeId: employee.id, action: 'maintenance_resolved', entityType: 'maintenance_requests', entityId: req.id, details: { asset_id: req.asset_id } })
     fetchData()
   }
 

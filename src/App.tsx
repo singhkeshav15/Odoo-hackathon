@@ -7,6 +7,8 @@ import SignupPage from '@/pages/auth/SignupPage'
 import DashboardPage from '@/pages/DashboardPage'
 import OrgSetupPage from '@/pages/OrgSetupPage'
 import MaintenancePage from '@/pages/MaintenancePage'
+import AuditCyclePage from '@/pages/AuditCyclePage'
+import ActivityLogPage from '@/pages/ActivityLogPage'
 
 // Lazy placeholder for unbuilt pages
 function ComingSoon({ page }: { page: string }) {
@@ -81,7 +83,7 @@ export default function App() {
 
           <Route path="/audit/*" element={
             <ProtectedRoute allowedRoles={['asset_manager', 'admin']}>
-              <AppLayout><ComingSoon page="Audit" /></AppLayout>
+              <AppLayout><AuditCyclePage /></AppLayout>
             </ProtectedRoute>
           } />
 
@@ -93,7 +95,7 @@ export default function App() {
 
           <Route path="/activity/*" element={
             <ProtectedRoute allowedRoles={['admin', 'asset_manager']}>
-              <AppLayout><ComingSoon page="Activity Log" /></AppLayout>
+              <AppLayout><ActivityLogPage /></AppLayout>
             </ProtectedRoute>
           } />
 
