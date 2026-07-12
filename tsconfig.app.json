@@ -16,11 +16,20 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* Path alias — required for @ imports */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+
     /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+
+    /* Suppress baseUrl deprecation warning in TS 6+ */
+    "ignoreDeprecations": "6.0"
   },
   "include": ["src"]
 }
