@@ -7,15 +7,15 @@
 -- ── 0. CLEANUP (idempotent) ──────────────────────────────────────────────────
 DELETE FROM audit_items      WHERE audit_cycle_id IN (SELECT id FROM audit_cycles WHERE scope_location = '__demo__');
 DELETE FROM audit_cycles     WHERE scope_location = '__demo__';
-DELETE FROM activity_logs    WHERE entity_id IN (SELECT id::text FROM assets WHERE asset_tag LIKE 'DEMO-%');
-DELETE FROM bookings         WHERE resource_asset_id IN (SELECT id FROM assets WHERE asset_tag LIKE 'DEMO-%');
-DELETE FROM transfer_requests WHERE asset_id IN (SELECT id FROM assets WHERE asset_tag LIKE 'DEMO-%');
-DELETE FROM maintenance_requests WHERE asset_id IN (SELECT id FROM assets WHERE asset_tag LIKE 'DEMO-%');
-DELETE FROM allocations      WHERE asset_id IN (SELECT id FROM assets WHERE asset_tag LIKE 'DEMO-%');
-DELETE FROM assets           WHERE asset_tag LIKE 'DEMO-%';
-DELETE FROM asset_categories WHERE name LIKE '%(Demo)';
-DELETE FROM departments      WHERE name LIKE '%(Demo)';
-DELETE FROM employees        WHERE email LIKE '%@demo.assetflow';
+DELETE FROM bookings          WHERE resource_asset_id IN (SELECT id FROM assets WHERE asset_tag LIKE 'DEMO-%');
+DELETE FROM transfer_requests WHERE asset_id          IN (SELECT id FROM assets WHERE asset_tag LIKE 'DEMO-%');
+DELETE FROM maintenance_requests WHERE asset_id       IN (SELECT id FROM assets WHERE asset_tag LIKE 'DEMO-%');
+DELETE FROM allocations       WHERE asset_id          IN (SELECT id FROM assets WHERE asset_tag LIKE 'DEMO-%');
+DELETE FROM activity_logs     WHERE details::text LIKE '%demo.assetflow%' OR details::text LIKE '%DEMO-%';
+DELETE FROM assets            WHERE asset_tag LIKE 'DEMO-%';
+DELETE FROM asset_categories  WHERE name LIKE '%(Demo)';
+DELETE FROM departments       WHERE name LIKE '%(Demo)';
+DELETE FROM employees         WHERE email LIKE '%@demo.assetflow';
 
 
 -- ── 1. DEPARTMENTS (with hierarchy) ─────────────────────────────────────────
