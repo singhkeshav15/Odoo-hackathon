@@ -19,7 +19,7 @@ export type Database = {
           updated_at: string
         }
         Insert: Omit<Database['public']['Tables']['employees']['Row'], 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Database['public']['Tables']['employees']['Insert']>
+        Update: any
       }
       departments: {
         Row: {
@@ -32,7 +32,7 @@ export type Database = {
           updated_at: string
         }
         Insert: Omit<Database['public']['Tables']['departments']['Row'], 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Database['public']['Tables']['departments']['Insert']>
+        Update: any
       }
       asset_categories: {
         Row: {
@@ -43,7 +43,7 @@ export type Database = {
           updated_at: string
         }
         Insert: Omit<Database['public']['Tables']['asset_categories']['Row'], 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Database['public']['Tables']['asset_categories']['Insert']>
+        Update: any
       }
       assets: {
         Row: {
@@ -63,7 +63,7 @@ export type Database = {
           updated_at: string
         }
         Insert: Omit<Database['public']['Tables']['assets']['Row'], 'id' | 'asset_tag' | 'created_at' | 'updated_at'>
-        Update: Partial<Database['public']['Tables']['assets']['Insert']>
+        Update: any
       }
       allocations: {
         Row: {
@@ -79,7 +79,7 @@ export type Database = {
           created_at: string
         }
         Insert: Omit<Database['public']['Tables']['allocations']['Row'], 'id' | 'allocated_at' | 'created_at'>
-        Update: Partial<Database['public']['Tables']['allocations']['Insert']>
+        Update: any
       }
       transfer_requests: {
         Row: {
@@ -94,7 +94,7 @@ export type Database = {
           created_at: string
         }
         Insert: Omit<Database['public']['Tables']['transfer_requests']['Row'], 'id' | 'requested_at' | 'created_at'>
-        Update: Partial<Database['public']['Tables']['transfer_requests']['Insert']>
+        Update: any
       }
       bookings: {
         Row: {
@@ -107,7 +107,7 @@ export type Database = {
           created_at: string
         }
         Insert: Omit<Database['public']['Tables']['bookings']['Row'], 'id' | 'created_at'>
-        Update: Partial<Database['public']['Tables']['bookings']['Insert']>
+        Update: any
       }
       maintenance_requests: {
         Row: {
@@ -123,7 +123,7 @@ export type Database = {
           updated_at: string
         }
         Insert: Omit<Database['public']['Tables']['maintenance_requests']['Row'], 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Database['public']['Tables']['maintenance_requests']['Insert']>
+        Update: any
       }
       audit_cycles: {
         Row: {
@@ -137,7 +137,7 @@ export type Database = {
           updated_at: string
         }
         Insert: Omit<Database['public']['Tables']['audit_cycles']['Row'], 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Database['public']['Tables']['audit_cycles']['Insert']>
+        Update: any
       }
       audit_items: {
         Row: {
@@ -150,7 +150,7 @@ export type Database = {
           created_at: string
         }
         Insert: Omit<Database['public']['Tables']['audit_items']['Row'], 'id' | 'created_at'>
-        Update: Partial<Database['public']['Tables']['audit_items']['Insert']>
+        Update: any
       }
       activity_logs: {
         Row: {

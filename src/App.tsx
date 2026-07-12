@@ -5,6 +5,7 @@ import AppLayout from '@/components/layout/AppLayout'
 import LoginPage from '@/pages/auth/LoginPage'
 import SignupPage from '@/pages/auth/SignupPage'
 import DashboardPage from '@/pages/DashboardPage'
+import OrgSetupPage from '@/pages/OrgSetupPage'
 
 // Lazy placeholder for unbuilt pages
 function ComingSoon({ page }: { page: string }) {
@@ -97,7 +98,7 @@ export default function App() {
 
           <Route path="/org-setup/*" element={
             <ProtectedRoute allowedRoles={['admin']}>
-              <AppLayout><ComingSoon page="Org Setup" /></AppLayout>
+              <AppLayout><OrgSetupPage /></AppLayout>
             </ProtectedRoute>
           } />
 
